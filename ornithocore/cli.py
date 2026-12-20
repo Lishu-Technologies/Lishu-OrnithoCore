@@ -1,4 +1,4 @@
-"""Command-Line Interface for Lishu-OrnithoCore Community Edition v2.1 (`ornithocore`)."""
+"""Command-Line Interface for Lishu-OrnithoCore Community Edition v2.2 (`ornithocore`)."""
 from __future__ import annotations
 
 import argparse
@@ -15,7 +15,7 @@ from ornithocore.validate import run_community_validations
 def main() -> None:
     parser = argparse.ArgumentParser(
         prog="ornithocore",
-        description="Lishu-OrnithoCore Community v2.1 (AGPL-3.0): Causal 2D Dynamic Stall, FSI, Curle Acoustics & Design Auditor",
+        description="Lishu-OrnithoCore Community v2.2 (AGPL-3.0): Causal 2D Dynamic Stall, Implicit FSI, Curle Acoustics & Design Auditor",
     )
     sub = parser.add_subparsers(dest="cmd", required=True)
 

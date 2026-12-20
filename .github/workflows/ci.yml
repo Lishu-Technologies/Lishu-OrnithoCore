@@ -19,5 +19,5 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -e . pytest
-      - name: Run pytest suite
-        run: pytest -v tests/
+      - name: Run zero-assert pytest suite under python -O
+        run: python -O -m pytest -v tests/

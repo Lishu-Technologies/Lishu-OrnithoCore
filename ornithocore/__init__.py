@@ -1,4 +1,4 @@
-"""Lishu-OrnithoCore Community Edition v2.1 (AGPL-3.0 / Commercial Dual-License)."""
+"""Lishu-OrnithoCore Community Edition v2.2 (AGPL-3.0 / Commercial Dual-License)."""
 from ornithocore.acoustics_2d import (
     EXCLUDED_ACOUSTIC_SOURCES,
     compute_curle_acoustics_2d,
@@ -15,7 +15,7 @@ from ornithocore.core_2d import (
 from ornithocore.datasets import fetch_zenodo_benchmarks, resolve_dataset_root
 from ornithocore.fsi_2d import AeroelasticWingSpec2D, BidirectionalFSIWing2D, sweep_spar_gj_2d
 
-__version__ = "2.1.0"
+__version__ = "2.2.0"
 __edition__ = "community-agpl"
 __all__ = [
     "eval_airfoil_dynamic_stall_v15",

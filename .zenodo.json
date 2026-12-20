@@ -1,6 +1,6 @@
 {
-  "title": "Lishu-OrnithoCore v2.1: Causal Unsteady Aerodynamics, Aeroelastic FSI & Curle Aeroacoustics Engine for Ornithopters",
-  "description": "Open-core biomimetic ornithopter simulator combining causal dynamic stall, bidirectional aeroelastic fluid-structure interaction (FSI), Curle compact-dipole loading aeroacoustics, and blind wind-tunnel validation.",
+  "title": "Lishu-OrnithoCore v2.2: Causal Unsteady Aerodynamics, A-Stable Implicit FSI & Curle Aeroacoustics Engine for Ornithopters",
+  "description": "Open-core biomimetic ornithopter simulator combining causal dynamic stall, unconditionally A-stable implicit aeroelastic fluid-structure interaction (FSI), domain-guarded Curle compact-dipole loading aeroacoustics, and blind wind-tunnel validation.",
   "upload_type": "software",
   "license": "agpl-3.0-only",
   "creators": [

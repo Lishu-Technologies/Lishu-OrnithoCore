@@ -1,15 +1,15 @@
-"""Lishu-OrnithoCore Community v2.1: Open 500 Hz Curle / FWH Compact-Dipole Aeroacoustics (Pure NumPy).
+"""Lishu-OrnithoCore Community v2.2: Open 500 Hz Curle / FWH Compact-Dipole Aeroacoustics (L4-D5-002 Compliant).
 
 Computes:
   1. Exact unweighted Curle (1955) compact-dipole aerodynamic loading OASPL (dB re 20 uPa)
      from unsteady lift & thrust time derivatives:
          p'(t) = (1 / (4*pi*c0*R)) * (r_hat · dF/dt)
-  2. Transparent IEC 61672-1 A-weighted loading-only component (explicitly noting that
-     10-20 Hz fundamental loading tones are attenuated by 50-70 dB under A-weighting).
-  3. Order-of-magnitude low-Re aerodynamic broadband trailing-edge/vortex self-noise floor
-     (BPM U^5 scaling) so aero-only dBA never reports physically absurd negative-dBA artifacts.
-  4. Explicit exclusion notice: brushless motor electromagnetic whine, gearbox mesh tones
-     (1-8 kHz), and wing-membrane flutter slap are NOT modeled here.
+  2. Transparent IEC 61672-1 A-weighted loading-only component (`loading_only_1m_dba` / `loading_dba`).
+  3. Order-of-magnitude low-Re aerodynamic broadband trailing-edge/vortex self-noise floor (BPM U^5 scaling),
+     guaranteeing `total_aero_dba >= loading_dba`.
+  4. Mandatory L4-D5-002 honest scope contract: `scope_label = "PURE_AERO_LOWER_BOUND"`, non-empty
+     `excluded_sources`, and explicit `tip_mach` / acoustic compactness domain validity check
+     (marks `NUMERICALLY_UNRESOLVED` if `tip_mach > 0.3` or `char_length / wavelength > 0.2`).
 """
 
 from __future__ import annotations
@@ -61,8 +61,9 @@ def compute_curle_acoustics_2d(
     elevation_deg: float = 45.0,
     tip_speed_mps: float = 12.0,
     wing_area_m2: float = 0.16,
+    char_length_m: float = 0.13,
 ) -> dict:
-    """Compute unweighted Curle loading OASPL (dB), loading-only dBA, and aero-total estimated dBA."""
+    """Compute unweighted Curle loading OASPL (dB), loading-only dBA, and L4-D5-002 compliant aero scope metadata."""
     fz = np.asarray(fz_N, dtype=np.float64)
     fx = np.asarray(fx_N, dtype=np.float64)
     dfz_dt = np.gradient(fz, dt)
@@ -97,15 +98,33 @@ def compute_curle_acoustics_2d(
     )
     peak_hz = float(freqs[int(np.argmax(psd[1:])) + 1]) if len(freqs) > 2 else 0.0
 
+    # L4-D5-002 acoustic compactness & low-Mach validity guard
+    tip_mach = float(tip_speed_mps) / C0_MPS
+    wavelength_m = C0_MPS / max(peak_hz, 1.0)
+    compactness_ratio = float(char_length_m) / wavelength_m
+    domain_status = "SUPPORTED" if (tip_mach <= 0.3 and compactness_ratio <= 0.2) else "NUMERICALLY_UNRESOLVED"
+
+    oaspl_r = round(oaspl_db, 2)
+    loading_r = round(loading_only_dba, 2)
+    total_r = round(max(aero_total_1m_dba, loading_only_dba), 2)
+
     return {
         "observer_dist_m": observer_dist_m,
         "p_rms_pa": round(p_rms, 6),
-        "loading_oaspl_1m_db": round(oaspl_db, 2),
-        "loading_only_1m_dba": round(loading_only_dba, 2),
+        "loading_oaspl_1m_db": oaspl_r,
+        "loading_only_1m_dba": loading_r,
         "broadband_aero_est_1m_dba": round(bb_1m_dba, 2),
-        "aero_total_est_1m_dba": round(aero_total_1m_dba, 2),
-        "aero_total_est_10m_dba": round(aero_total_1m_dba - 20.0, 2),
+        "aero_total_est_1m_dba": total_r,
+        "aero_total_est_10m_dba": round(total_r - 20.0, 2),
         "peak_tone_hz": round(peak_hz, 2),
+        # L4-D5-002 mandatory schema fields
+        "oaspl_db": oaspl_r,
+        "loading_dba": loading_r,
+        "total_aero_dba": total_r,
+        "tip_mach": round(tip_mach, 4),
+        "compactness_ratio": round(compactness_ratio, 5),
+        "scope_label": "PURE_AERO_LOWER_BOUND",
+        "domain_validity_status": domain_status,
         "excluded_sources": list(EXCLUDED_ACOUSTIC_SOURCES),
         "scope_note": (
             "Aerodynamic loading (exact Curle dipole) + estimated broadband wing self-noise only; "

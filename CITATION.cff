@@ -1,9 +1,9 @@
 cff-version: 1.2.0
-title: "Lishu-OrnithoCore v2.1: Causal Unsteady Aerodynamics, Aeroelastic FSI & Curle Aeroacoustics Engine for Ornithopters"
+title: "Lishu-OrnithoCore v2.2: Causal Unsteady Aerodynamics, A-Stable Implicit FSI & Curle Aeroacoustics Engine for Ornithopters"
 message: "If you use Lishu-OrnithoCore in your research, simulations, or engineering projects, please cite this software."
 type: software
-version: "2.1.0"
-date-released: "2026-12-17"
+version: "2.2.0"
+date-released: "2026-12-20"
 license: "AGPL-3.0"
 repository-code: "https://github.com/Lishu-Technologies/Lishu-OrnithoCore"
 url: "https://github.lishudijun.com/"
@@ -20,6 +20,7 @@ keywords:
   - "dynamic stall"
   - "physics simulation"
 abstract: >-
-  Lishu-OrnithoCore v2.1 (formerly Lishu-FlapSim) is an open-core biomimetic flapping-wing
-  aircraft simulator combining causal 2D dynamic stall, bidirectional aeroelastic fluid-structure
-  interaction (FSI), Curle compact-dipole loading aeroacoustics, and blind wind-tunnel validation.
+  Lishu-OrnithoCore v2.2 (formerly Lishu-FlapSim) is an open-core biomimetic flapping-wing
+  aircraft simulator combining causal 2D dynamic stall, unconditionally A-stable implicit
+  aeroelastic fluid-structure interaction (FSI), domain-guarded Curle compact-dipole loading
+  aeroacoustics, and blind wind-tunnel validation.
